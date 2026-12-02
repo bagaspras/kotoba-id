@@ -1,9 +1,8 @@
-
 workflows:
   kotoba-id-android:
     name: Kotoba ID Android
     max_build_duration: 60
-    instance_type: linux_x2
+    instance_type: mac_mini_m2
 
     environment:
       node: lts
@@ -24,6 +23,10 @@ workflows:
         script: |
           cd frontend
           npx cap sync android
+
+      - name: Configure Android SDK
+        script: |
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > "$CM_BUILD_DIR/frontend/android/local.properties"
 
       - name: Build Android APK
         script: |
