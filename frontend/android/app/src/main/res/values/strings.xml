@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Kotoba ID</string>
+    <string name="title_activity_main">Kotoba ID</string>
+    <string name="package_name">com.bagaspras.kotobaid</string>
+    <string name="custom_url_scheme">com.bagaspras.kotobaid</string>
+</resources>
