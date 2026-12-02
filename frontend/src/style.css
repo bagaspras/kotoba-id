@@ -457,13 +457,43 @@ button {
 .footer {
     display: flex;
     justify-content: space-between;
-    gap: 12px;
+    align-items: center;
+    gap: 20px;
     padding: 25px 7%;
     margin-top: 55px;
     background: var(--surface);
     border-top: 1px solid var(--border);
     color: var(--muted);
     font-size: 11px;
+}
+
+.footer-brand,
+.footer-credit {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.footer-name {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: -0.3px;
+}
+
+.footer-description,
+.footer-credit span {
+    color: var(--muted);
+}
+
+.footer-credit {
+    text-align: right;
+}
+
+.footer-credit strong {
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
 }
 
 /* =================================

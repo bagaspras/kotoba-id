@@ -267,7 +267,7 @@ function renderApp() {
         <main class="container">
             <section class="hero">
                 <span class="eyebrow">JAPANESE DICTIONARY</span>
-                <h2>Temukan arti setiap kata.</h2>
+                <h2>Siap belajar dan bertumbuh.</h2>
                 <p>
                     Cari kosakata bahasa Jepang,
                     pelajari reading dan artinya.
@@ -319,9 +319,20 @@ function renderApp() {
         </main>
 
         <footer class="footer">
-            <p>KotobaID · Japanese Dictionary</p>
-            <p>Offline-first dictionary</p>
-        </footer>
+            <div class="footer-brand">
+                <span class="footer-name">KotobaID</span>
+                <span class="footer-description">
+                    Kamus bahasa Jepang - Indonesia
+                </span>
+            </div>
+
+            <div class="footer-credit">
+                <span>Dikembangkan oleh</span>
+                <strong>Rizki Bagas Prasongko</strong>
+                 <span>© 2026 Kotoba ID</span>
+            </div>
+        </footer>         
+                
 
         <div id="detail-modal" class="modal hidden">
             <div class="modal-content">
