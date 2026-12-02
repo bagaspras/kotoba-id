@@ -454,23 +454,31 @@ button {
    FOOTER
 ================================= */
 
+/* =================================
+   FOOTER
+================================= */
+
 .footer {
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
+    justify-content: center;
     align-items: center;
-    gap: 20px;
-    padding: 25px 7%;
+    gap: 8px;
+    padding: 28px 20px;
     margin-top: 55px;
     background: var(--surface);
     border-top: 1px solid var(--border);
     color: var(--muted);
     font-size: 11px;
+    text-align: center;
 }
 
 .footer-brand,
 .footer-credit {
     display: flex;
     flex-direction: column;
+    align-items: center;
+    text-align: center;
     gap: 5px;
 }
 
@@ -484,10 +492,6 @@ button {
 .footer-description,
 .footer-credit span {
     color: var(--muted);
-}
-
-.footer-credit {
-    text-align: right;
 }
 
 .footer-credit strong {
@@ -583,7 +587,16 @@ button {
 
     .footer {
         flex-direction: column;
+        align-items:center;
+        text-align: center;
+        gap: 12px;
         padding: 22px 18px;
+    }
+
+    .footer-brand,
+    .footer-credit {
+        align-items: center;
+        text-align: center;
     }
 }
 
