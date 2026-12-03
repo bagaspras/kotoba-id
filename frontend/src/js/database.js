@@ -76,6 +76,8 @@ export function searchVocabulary(keyword, level = null) {
         return [];
     }
 
+    const term = `%${keyword.trim()}%`;
+
     let sql = `
         SELECT
             v.id,
@@ -85,29 +87,20 @@ export function searchVocabulary(keyword, level = null) {
             v.meaning,
             v.part_of_speech,
             GROUP_CONCAT(DISTINCT l.level) AS levels
-
         FROM vocabularies v
-
         LEFT JOIN vocabulary_levels vl
             ON v.id = vl.vocabulary_id
-
         LEFT JOIN jlpt_levels l
             ON vl.level_id = l.id
-
         WHERE (
             v.expression LIKE ?
             OR v.reading LIKE ?
             OR v.romaji LIKE ?
+            OR v.meaning LIKE ?
         )
     `;
 
-    const term = `%${keyword.trim()}%`;
-
-    const params = [
-        term,
-        term,
-        term
-    ];
+    const params = [term, term, term, term];
 
     if (level) {
         sql += ` AND l.level = ?`;
@@ -116,21 +109,16 @@ export function searchVocabulary(keyword, level = null) {
 
     sql += `
         GROUP BY v.id
-
         ORDER BY
             CASE
                 WHEN v.expression = ? THEN 0
                 WHEN v.reading = ? THEN 1
                 ELSE 2
             END
-
         LIMIT 50
     `;
 
-    params.push(
-        keyword.trim(),
-        keyword.trim()
-    );
+    params.push(keyword.trim(), keyword.trim());
 
     const result = db.exec(sql, params);
 

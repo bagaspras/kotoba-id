@@ -280,7 +280,7 @@ function renderApp() {
                     <input
                         type="search"
                         id="search-input"
-                        placeholder="Cari kanji, hiragana, atau romaji..."
+                        placeholder="Cari Jepang, romaji, atau arti bahasa Indonesia..."
                         autocomplete="off"
                     >
                     <button id="clear-search" type="button">×</button>
